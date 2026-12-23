@@ -2,7 +2,7 @@ name: Publish Critical Thinking
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'data/**', '.github/workflows/pages.yml']
+    paths: ['index.html', 'practice.js', 'sw.js', 'manifest.webmanifest', 'icon.svg', 'scripts/**', 'data/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,7 +21,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: mkdir public && cp -r data index.html public/
+      - run: node scripts/check.cjs
+      - run: |
+          mkdir public
+          cp -r data index.html practice.js manifest.webmanifest icon.svg public/
+          sed "s/__VERSION__/$GITHUB_SHA/g" sw.js > public/sw.js
+          python -m pip install Pillow
+          python scripts/icons.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
