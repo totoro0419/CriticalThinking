@@ -65,6 +65,21 @@ details{border-top:1px solid #ddd}summary{padding:14px 0;cursor:pointer}
 @media(max-width:350px){nav{gap:8px;font-size:12px}.brand{font-size:14px}.logo{display:none}.opt{font-size:12px;padding:7px 5px}.passage{font-size:14px}}
 @media(max-height:500px){.practice:has(.options){display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr) auto;column-gap:12px}.passage{grid-area:2/1/4/2;max-height:100%}.options{grid-area:2/2}.practice:has(.options) .wide{grid-area:3/2}.prompt{margin:0}.opt{font-size:12px}}
 @media(hover:none){button:hover{opacity:1}button:disabled:hover{opacity:.42}}
+
+.arena,.podium{border-radius:14px;background:linear-gradient(115deg,#f0f0ed,#dedfdd);display:flex;align-items:center;gap:16px;width:100%;padding:14px 18px;overflow:hidden;margin:10px 0}
+.symbol{width:82px;flex:none;animation:spin 38s linear infinite}
+.arena strong,.podium strong{display:block;font-size:clamp(18px,5vw,24px);line-height:1.6;letter-spacing:-.04em}.arena i{margin-left:auto;font:24px Arial}.arena small,.podium small{font-size:11px;letter-spacing:.05em}
+.rank{display:inline-grid;place-items:center;width:26px;height:26px;background:#eaeae8;color:#292929;border-radius:7px;font:bold 16px monospace}
+.hud{font:12px ui-monospace,monospace;letter-spacing:.03em;padding:6px 0}
+.segments{display:flex;gap:3px;margin-bottom:10px}.segments i{flex:1;height:5px;background:#e4e4e2;transform:skewX(-20deg)}.segments .current{background:#aaa}.segments .perfect{background:#333}.segments .partial{background:repeating-linear-gradient(115deg,#999 0 2px,#eee 2px 4px)}
+.burst{display:flex;justify-content:space-between;align-items:center;background:#eaeae7;padding:14px 12px;border-radius:10px;animation:pop .32s ease-out}.burst b{font:bold italic 19px Arial}.burst span{font:13px monospace}
+.medal{display:grid;place-items:center;animation:pop .5s ease-out}.medal>*{grid-area:1/1}.medal b{z-index:1;font:italic 900 32px Arial;background:#f8f8f6;border-radius:50%;width:45px;line-height:45px;text-align:center}.podium strong{font-size:30px}.podium{font-size:13px}.choice .again{background:#414141;color:white}
+.opt[aria-pressed=true]{animation:tap .18s ease-out}
+.quick{display:flex;width:100%;align-items:center;gap:12px;padding:8px 12px;background:#eee;border-radius:11px;margin-top:10px;font-size:14px}.quick .symbol{width:34px}.quick small{margin-left:auto}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pop{from{opacity:.2;transform:scale(.92) translateY(6px)}70%{transform:scale(1.02)}}@keyframes tap{50%{transform:scale(.96)}}
+@media(max-width:360px),(max-height:500px){.arena,.podium{gap:8px;padding:9px}.symbol{width:60px}.arena small,.podium small{font-size:10px}.hud{font-size:11px}.podium strong{font-size:23px}.segments{margin-bottom:4px}.quick{padding:4px 8px}.burst b{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.segments{padding-inline:2px}@media(max-height:500px){.practice:has(.options) .segments{display:none}}
 </style>
 <header><button class="brand" onclick="home()"><i class="logo"></i>Critical Thinking</button><nav><button id="learn" onclick="home()">学習</button><button id="train" onclick="hub()">演習</button><button id="stats" onclick="records()">記録</button><button id="book" onclick="dict()">辞典</button></nav></header><dialog></dialog><main id="app"></main>
 <script src="data/lessons/lv0.js"></script><script>
@@ -78,6 +93,7 @@ const go=(s,f)=>'<button class="cta wide" onclick="'+f+'">'+s+'<span class="arro
 function home(){
 const k=lessons.filter((_,i)=>done(i)).length,next=lessons.findIndex((_,i)=>!done(i)),i=state.last!=null&&!done(state.last)?state.last:next;
 show(`<section class="hero">${art}<div class="micro">LEVEL 00　 /　 LOGIC</div><h1>論理の基礎</h1><p>24の誤謬を、96の例題で。</p><button class="cta" onclick="${i<0?'review()':'lesson('+i+')'}">${i<0?'復習する':state.last==null?'学習を始める':'続きから学ぶ'} <span class="arrow">→</span></button></section>
+<button class="quick" onclick="challenge()">${symbol()}<b>5問チャレンジ</b><small>Lv.1 → 5　↗</small></button>
 <div class="status"><div class="between"><b>講座一覧</b><span class="micro">${k} / 24 修了</span></div><div class="track"><i style="width:${100*k/24}%"></i></div></div>
 <div class="grid">${cats.map((c,g)=>`<section class="group"><h3><span class="num">${String.fromCharCode(65+g)}</span>${c}<small>${[0,1,2,3].filter(j=>done(g*4+j)).length} / 4</small></h3>${[0,1,2,3].map(j=>{let x=g*4+j;return `<button class="row" onclick="lesson(${x})"><span class="num">${n(x)}</span>${title(x)}<span>${done(x)?score(x)+'/4 ✓':state[x]?'途中':'›'}</span></button>`}).join('')}</section>`).join('')}</div>`)}
 function review(){let i=lessons.findIndex((_,i)=>score(i)<4);lesson(i<0?0:i)}
@@ -91,5 +107,4 @@ function quiz(i,feedback=false){let s=state[i],j=s.answers.length-(feedback?1:0)
 show(head(i)+`<button class="muted" onclick="lesson(${i})">← 解説を読み直す</button><div class="status"><div class="micro">例題　${j+1} / 4</div><div class="track"><i style="width:${(j+1)*25}%"></i></div></div><b>この誤謬は含まれる？</b><div class="reading"><p class="question">${q}</p>`+(feedback?`<div class="box black"><b>${s.answers[j]?'正解':'不正解'}　／　${y?'含まれる':'含まれない'}</b><p>${e}</p></div></div>`+go(j===3?'結果を見る':'次の例題','start('+i+')'):`</div><div class="choice"><button onclick="answer(${i},true)">含まれる</button><button onclick="answer(${i},false)">含まれない</button></div>`)+'</div>')}
 function answer(i,y){let s=state[i];s.answers.push(y===lessons[i].quiz[s.order[s.answers.length]][2]);save();quiz(i,true)}
 function result(i){let s=state[i],next=lessons.findIndex((_,j)=>j>i&&!done(j));show(head(i)+`<div class="box black summary">講座修了<div class="count">${score(i)} / 4</div>正解</div>`+go(next<0?'一覧に戻る':'次へ　'+title(next),next<0?'home()':'lesson('+next+')')+`<button class="back" onclick="start(${i},true)">↻　もう一度解く</button><div class="review">`+s.order.map((k,j)=>{let [q,e,y]=lessons[i].quiz[k];return `<div class="box"><b>${s.answers[j]?'○':'×'}　${y?'含まれる':'含まれない'}</b><p>${q}</p><hr>${e}</div>`}).join('')+'</div></div>')}
-home()
-</script><script src="data/questions/set.js"></script><script src="practice.js"></script></html>
+</script><script src="data/questions/set.js"></script><script src="practice.js"></script><script>home()</script></html>
