@@ -2,6 +2,52 @@
 <style>
 *{box-sizing:border-box}body{margin:0;color:#161616;background:#fafaf9;font:15px/1.8 Arial,"Hiragino Sans","Yu Gothic",sans-serif}button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;padding:0;text-align:left;touch-action:manipulation}button:hover{opacity:.74}header,main{width:min(94%,920px);margin:auto}header,.row,nav,.between{display:flex;align-items:center;justify-content:space-between}header{height:80px}.brand{font-weight:800;font-size:21px;letter-spacing:-1px;display:flex;align-items:center;gap:10px}.logo{width:25px;height:25px;background:linear-gradient(115deg,#111 35%,transparent 35% 46%,#111 46%);border-radius:50%}nav{gap:24px;font-size:14px}nav button{color:#666;padding:6px 0}nav .on{color:black;border-bottom:2px solid;font-weight:bold}main{padding-bottom:64px}.hero{position:relative;isolation:isolate;background:#ededeb;color:#292929;padding:40px 5%;border-radius:16px;overflow:hidden}.art{position:absolute;right:-4%;height:130%;top:-15%;z-index:-1;width:58%}.micro,small,.num{font:12px/1.5 ui-monospace,monospace;letter-spacing:.09em}.hero h1{font-size:clamp(31px,5vw,51px);margin:20px 0 0;letter-spacing:.02em;line-height:1.45}.hero p{color:#545454;margin:6px 0 28px}.cta{border-radius:8px;background:#414141;color:white;font-weight:600;min-height:50px;padding:12px 21px;display:flex;align-items:center;justify-content:space-between;gap:25px}.hero .cta{background:white;color:#303030}.arrow{font:22px Arial}.status{margin:30px 0 24px}.track{background:#dededb;height:4px;margin-top:12px}.track i{display:block;background:#60605f;height:100%}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.group,.box{background:white;border:1px solid #e2e2de;border-radius:13px;padding:20px 24px}.group h3{display:flex;gap:12px;align-items:center;margin:0 0 13px;font-size:17px}.group h3 small{margin-left:auto;color:#666}.row{width:100%;padding:13px 0;border-top:1px solid #eee;gap:12px;line-height:1.55}.num{color:#737373}.row span:last-child{margin-left:auto;color:#656565}.narrow{max-width:650px;margin:auto}.back{padding:10px 0 22px;color:#555}.narrow h1{line-height:1.4;font-size:clamp(25px,5vw,36px);margin:10px 0}.muted{color:#666;font-size:14px}p{margin:8px 0 15px}.lead{font-size:18px;margin:20px 0 26px}.box{margin:18px 0}.box p:last-child{margin-bottom:0}.black{background:#efefed;color:#303030;border:1px solid #e5e5e2}.wide{width:100%;margin-top:22px}.choice{display:flex;gap:12px}.choice button{flex:1;border:1px solid #aaa;border-radius:8px;padding:15px 0;text-align:center;font-weight:bold;background:white}.question{font-size:21px;font-weight:600;line-height:1.9;padding:22px 0}.tag{font-size:13px;font-weight:bold}.box hr{border:none;border-top:1px solid #ddd;margin:18px 0}input{width:100%;border:1px solid #ccc;border-radius:8px;padding:12px;margin:12px 0 20px}h2{margin:14px 0}.dict{margin-bottom:18px}.dict button{display:block;width:100%;border-top:1px solid #ddd;padding:18px 0}.dict p{margin:5px 0}.count{font-size:46px;letter-spacing:-2px}button:focus-visible{outline:3px double #888;outline-offset:3px}
 @media(max-width:680px){header,main{width:91%}header{height:66px}.brand{font-size:17px;gap:7px}.logo{width:21px;height:21px}nav{gap:14px;font-size:13px}.grid{grid-template-columns:1fr;gap:14px}.hero{padding:25px 21px}.art{width:74%;right:-29%;height:102%;top:0;opacity:.92}.hero p{font-size:13px}.hero h1{margin-top:23px}.hero .cta{font-size:14px;min-height:44px;padding:9px 15px}.group,.box{padding:18px}.status{margin:23px 0 18px}.question{font-size:19px}.hero .micro{font-size:11px}.row{padding:14px 0}}
+
+html,body{height:100%;overflow:hidden}
+body{height:100dvh;display:flex;flex-direction:column}
+header{flex:none;height:clamp(48px,8dvh,70px)}
+main,.narrow{display:flex;flex-direction:column;min-height:0;flex:1;width:100%;margin:0 auto}
+main{width:min(94%,920px);padding-bottom:max(10px,env(safe-area-inset-bottom))}
+main>*,.narrow>*{flex-shrink:0}
+.grid,.dict,.reading,.review,.options{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;align-content:start;margin-bottom:0}
+.grid{padding:1px 2px 10px}
+.hero{padding:clamp(12px,3vh,32px) 4%}
+.hero h1{font-size:clamp(26px,4vh,40px);margin:6px 0 0}
+.hero p{margin:2px 0 12px}
+.status{margin:14px 0}
+.back{padding:6px 0 10px}
+.narrow h1{font-size:clamp(22px,3.3dvh,30px);margin:4px 0}
+.lead{font-size:16px;margin:10px 0}
+.box{padding:14px 17px;margin:10px 0}
+.box p,.reading p{margin:4px 0 0}
+.reading .lead{margin:10px 0}
+.box hr{margin:10px 0}
+.reading,.review{line-height:1.65;padding:0 2px 4px}
+.wide{margin-top:10px}
+.question{font-size:clamp(17px,2.6dvh,21px);line-height:1.75;padding:10px 0;margin:0}
+.narrow:has(.question) .reading{display:flex;flex-direction:column;justify-content:safe center}
+.question+.box{margin-top:16px}
+.choice{margin-top:10px}
+.choice button{padding:12px 0}
+.count{font-size:32px;line-height:1.3}
+.summary{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.summary .count{margin-left:auto}
+@media(max-width:680px){
+main{width:91%}.hero{padding:14px 18px}.hero .cta{min-height:38px;padding:6px 12px}
+.hero h1{margin:5px 0}.hero p{margin:0 0 10px}.group{padding:14px 16px}.row{padding:12px 0}
+.narrow{line-height:1.55}.reading{font-size:15px;line-height:1.55}.reading .box{padding:11px 13px}
+.back{padding:5px 0 8px}.cta{min-height:46px;padding:10px 16px}
+}
+@media(max-height:755px){
+.hero p,.hero .micro{display:none}.hero{display:flex;align-items:center;gap:14px;padding:12px}.hero h1{font-size:20px}.hero .cta{font-size:12px;gap:6px;padding:5px 8px;min-height:36px}.art{opacity:.45}
+.reading,.reading .lead{font-size:14px;line-height:1.45}.reading .box{padding:8px 10px;margin:7px 0}
+.reading hr{margin:6px 0}.narrow .back{padding:2px 0 6px}.narrow h1{font-size:21px}.status{margin:9px 0}
+}
+@media(max-height:470px){.narrow h1{font-size:18px}.narrow>.micro,.narrow:has(.question)>.muted,.narrow:has(.question)>.status{display:none}.back{font-size:13px}.summary{padding:4px 10px;margin:0}.count{font-size:20px}.wide{margin-top:4px;min-height:36px;padding:6px 12px}.choice button{padding:6px}.narrow:has(.review)>.back:last-of-type{padding:3px 0}}
+@media(max-height:620px) and (orientation:portrait){
+.narrow>.micro{display:none}.narrow>.back:first-child{position:absolute;right:5%;top:49px;font-size:12px}.narrow h1{font-size:17px;max-width:calc(100% - 84px)}
+.reading .box{padding:5px 8px;margin:5px 0}.reading .lead{margin:5px 0}.reading p{margin-top:2px}.reading .muted{font-size:12px}.reading .tag,.reading b{font-size:13px}.reading hr{margin:4px 0}
+}
 </style>
 <header><button class="brand" onclick="home()"><i class="logo"></i>Critical Thinking</button><nav><button id="learn" onclick="home()">学習</button><button id="book" onclick="dict()">辞典</button></nav></header><main id="app"></main>
 <script src="data/lessons/lv0.js"></script><script>
@@ -22,11 +68,11 @@ function dict(){show('<div class="narrow"><h2>誤謬辞典</h2><input type="sear
 function filterList(q){$('.dict').innerHTML=lessons.map((v,i)=>(v.title+v.lines[0]).includes(q.trim())?`<button onclick="lesson(${i},true)"><small>${n(i)}</small>　<b>${v.title}</b><p>${v.lines[0]}</p></button>`:'').join('')||'該当する項目はありません。'}
 function head(i,b=false){return `<div class="narrow"><button class="back" onclick="${b?'dict':'home'}()">←　${b?'辞典':'講座一覧'}</button><div class="micro">LESSON ${n(i)}　 /　 ${cats[i>>2]}</div><h1>${title(i)}</h1>`}
 function lesson(i,b=false){if(!b){state.last=i;save()}let v=lessons[i],l=v.lines;
-show(head(i,b)+`<div class="muted">${v.title.slice(title(i).length)}</div><p class="lead">${l[0]}</p><div class="box black"><span class="tag">見抜くポイント</span><p>${v.hint}</p></div><div class="box"><b>誤謬の例</b><p>${l[1]}</p><hr><b>対照例</b><p>${l[2]}</p></div><b>区別のコツ</b><p>${l[3]}</p>`+go(done(i)?'結果を見る　'+score(i)+'/4':state[i]?'例題を再開':'例題に進む　全4問','start('+i+')')+'</div>',b)}
+show(head(i,b)+`<div class="reading"><div class="muted">${v.title.slice(title(i).length)}</div><p class="lead">${l[0]}</p><div class="box black"><span class="tag">見抜くポイント</span><p>${v.hint}</p></div><div class="box"><b>誤謬の例</b><p>${l[1]}</p><hr><b>対照例</b><p>${l[2]}</p></div><b>区別のコツ</b><p>${l[3]}</p></div>`+go(done(i)?'結果を見る　'+score(i)+'/4':state[i]?'例題を再開':'例題に進む　全4問','start('+i+')')+'</div>',b)}
 function start(i,reset=false){state.last=i;if(!state[i]||reset){let a=[0,1,2,3];for(let k=3;k;k--){let j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}state[i]={order:a,answers:[]}}save();done(i)?result(i):quiz(i)}
 function quiz(i,feedback=false){let s=state[i],j=s.answers.length-(feedback?1:0),[q,e,y]=lessons[i].quiz[s.order[j]];
-show(head(i)+`<button class="muted" onclick="lesson(${i})">← 解説を読み直す</button><div class="status"><div class="micro">例題　${j+1} / 4</div><div class="track"><i style="width:${(j+1)*25}%"></i></div></div><b>この誤謬は含まれる？</b><p class="question">${q}</p>`+(feedback?`<div class="box black"><b>${s.answers[j]?'正解':'不正解'}　／　${y?'含まれる':'含まれない'}</b><p>${e}</p></div>`+go(j===3?'結果を見る':'次の例題','start('+i+')'):`<div class="choice"><button onclick="answer(${i},true)">含まれる</button><button onclick="answer(${i},false)">含まれない</button></div>`)+'</div>')}
+show(head(i)+`<button class="muted" onclick="lesson(${i})">← 解説を読み直す</button><div class="status"><div class="micro">例題　${j+1} / 4</div><div class="track"><i style="width:${(j+1)*25}%"></i></div></div><b>この誤謬は含まれる？</b><div class="reading"><p class="question">${q}</p>`+(feedback?`<div class="box black"><b>${s.answers[j]?'正解':'不正解'}　／　${y?'含まれる':'含まれない'}</b><p>${e}</p></div></div>`+go(j===3?'結果を見る':'次の例題','start('+i+')'):`</div><div class="choice"><button onclick="answer(${i},true)">含まれる</button><button onclick="answer(${i},false)">含まれない</button></div>`)+'</div>')}
 function answer(i,y){let s=state[i];s.answers.push(y===lessons[i].quiz[s.order[s.answers.length]][2]);save();quiz(i,true)}
-function result(i){let s=state[i],next=lessons.findIndex((_,j)=>j>i&&!done(j));show(head(i)+`<div class="box black">講座修了<div class="count">${score(i)} / 4</div>正解</div>`+go(next<0?'一覧に戻る':'次へ　'+title(next),next<0?'home()':'lesson('+next+')')+`<button class="back" onclick="start(${i},true)">↻　もう一度解く</button>`+s.order.map((k,j)=>{let [q,e,y]=lessons[i].quiz[k];return `<div class="box"><b>${s.answers[j]?'○':'×'}　${y?'含まれる':'含まれない'}</b><p>${q}</p><hr>${e}</div>`}).join('')+'</div>')}
+function result(i){let s=state[i],next=lessons.findIndex((_,j)=>j>i&&!done(j));show(head(i)+`<div class="box black summary">講座修了<div class="count">${score(i)} / 4</div>正解</div>`+go(next<0?'一覧に戻る':'次へ　'+title(next),next<0?'home()':'lesson('+next+')')+`<button class="back" onclick="start(${i},true)">↻　もう一度解く</button><div class="review">`+s.order.map((k,j)=>{let [q,e,y]=lessons[i].quiz[k];return `<div class="box"><b>${s.answers[j]?'○':'×'}　${y?'含まれる':'含まれない'}</b><p>${q}</p><hr>${e}</div>`}).join('')+'</div></div>')}
 home()
 </script></html>
